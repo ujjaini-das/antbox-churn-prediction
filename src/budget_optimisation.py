@@ -14,6 +14,7 @@ OUTPUTS = ROOT / "outputs"
 
 OUTPUTS.mkdir(parents=True, exist_ok=True)
 
+CURRENCY = "GBP"
 RETENTION_COST = 15.0
 GROSS_MARGIN = 0.30
 SAVE_RATE = 0.25
@@ -161,6 +162,7 @@ def main():
 
     print("Test customers:", len(df))
     print("Contact budget:", budget)
+    print("Currency:", CURRENCY)
     print("Last-90-day spend calculated.")
 
     policy_a = df.sort_values(
@@ -238,12 +240,12 @@ def main():
     recommendation = [
         (
             f"The {best_name} policy is recommended because it produces "
-            f"the highest expected net profit of ${best_profit:,.2f} "
+            f"the highest expected net profit of £{best_profit:,.2f} "
             f"on the out-of-time test window."
         ),
         (
             f"It generates an expected ROI of {best_roi:.2f}% "
-            f"after accounting for the ${RETENTION_COST:.2f} "
+            f"after accounting for the £{RETENTION_COST:.2f} "
             f"retention cost per contacted customer."
         ),
         (
@@ -254,6 +256,7 @@ def main():
     ]
 
     report = {
+        "currency": CURRENCY,
         "test_window": {
             "cutoff_date": str(CUTOFF_DATE.date()),
             "spend_start": str(SPEND_START.date()),

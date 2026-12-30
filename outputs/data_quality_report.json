@@ -6,11 +6,112 @@
     "rows_removed_total": 261822,
     "rows_retained": 805549,
     "row_reconciliation_check": true,
+    "revenue_removed_by_reason": {
+        "cancellation": -1526667.86,
+        "invalid_transaction": -158676.14,
+        "missing_customer_id": 3229165.39
+    },
     "positive_sales_revenue_before_cleaning": 20972594.57,
+    "positive_sales_revenue_removed_missing_customer_id": 3229165.39,
     "cleaned_revenue": 17743429.18,
     "revenue_difference": 3229165.39,
+    "positive_sales_revenue_reconciliation_check": true,
     "unique_customers": 5878,
     "unique_countries": 41,
     "date_start": "2009-12-01 07:45:00",
-    "date_end": "2011-12-09 12:50:00"
+    "date_end": "2011-12-09 12:50:00",
+    "wholesale_analysis": {
+        "method": "Top 1% of customers by total monetary value",
+        "threshold": 29730.42,
+        "top_spender_customers": 59,
+        "top_spender_revenue": 5667105.55,
+        "top_spender_revenue_share_percentage": 31.94,
+        "treatment": "Flagged and retained separately; legitimate high-value customers are not removed or capped."
+    },
+    "multi_country_analysis": {
+        "multi_country_customers": 13,
+        "multi_country_customer_share_percentage": 0.22,
+        "maximum_countries_per_customer": 2
+    },
+    "seasonality_analysis": {
+        "quarterly_revenue": [
+            {
+                "year": 2009,
+                "quarter": 4,
+                "revenue": 686654.16,
+                "invoice_lines": 30754,
+                "customers": 955
+            },
+            {
+                "year": 2010,
+                "quarter": 1,
+                "revenue": 1763299.12,
+                "invoice_lines": 77443,
+                "customers": 1803
+            },
+            {
+                "year": 2010,
+                "quarter": 2,
+                "revenue": 1833661.56,
+                "invoice_lines": 87067,
+                "customers": 2047
+            },
+            {
+                "year": 2010,
+                "quarter": 3,
+                "revenue": 2027494.39,
+                "invoice_lines": 88023,
+                "customers": 2060
+            },
+            {
+                "year": 2010,
+                "quarter": 4,
+                "revenue": 3093607.93,
+                "invoice_lines": 150534,
+                "customers": 2670
+            },
+            {
+                "year": 2011,
+                "quarter": 1,
+                "revenue": 1612083.15,
+                "invoice_lines": 68331,
+                "customers": 1776
+            },
+            {
+                "year": 2011,
+                "quarter": 2,
+                "revenue": 1809008.61,
+                "invoice_lines": 78147,
+                "customers": 1991
+            },
+            {
+                "year": 2011,
+                "quarter": 3,
+                "revenue": 2198273.29,
+                "invoice_lines": 93860,
+                "customers": 2161
+            },
+            {
+                "year": 2011,
+                "quarter": 4,
+                "revenue": 2719346.96,
+                "invoice_lines": 131390,
+                "customers": 2560
+            }
+        ],
+        "q4_comparison": [
+            {
+                "year": 2010,
+                "q4_revenue": 3093607.93,
+                "average_q1_q3_revenue": 1874818.36,
+                "q4_uplift_percentage": 65.01
+            },
+            {
+                "year": 2011,
+                "q4_revenue": 2719346.96,
+                "average_q1_q3_revenue": 1873121.68,
+                "q4_uplift_percentage": 45.18
+            }
+        ]
+    }
 }

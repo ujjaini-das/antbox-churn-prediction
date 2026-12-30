@@ -1,4 +1,5 @@
 {
+    "currency": "GBP",
     "test_window": {
         "cutoff_date": "2011-06-01",
         "spend_start": "2011-03-03",
@@ -49,8 +50,8 @@
     ],
     "recommended_policy": "C. Expected value",
     "business_recommendation": [
-        "The C. Expected value policy is recommended because it produces the highest expected net profit of $13,844.67 on the out-of-time test window.",
-        "It generates an expected ROI of 212.67% after accounting for the $15.00 retention cost per contacted customer.",
+        "The C. Expected value policy is recommended because it produces the highest expected net profit of \u00a313,844.67 on the out-of-time test window.",
+        "It generates an expected ROI of 212.67% after accounting for the \u00a315.00 retention cost per contacted customer.",
         "The biggest risk is that the 25% save rate is an assumed value and actual campaign effectiveness may differ; the expected profit is not a causal estimate."
     ]
 }

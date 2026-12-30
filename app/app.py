@@ -9,6 +9,8 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "outputs" / "customer_targeting.csv"
 
+CURRENCY_SYMBOL = "£"
+
 st.set_page_config(
     page_title="AntBox | Customer Retention",
     page_icon="📊",
@@ -55,9 +57,9 @@ def evaluate_policy(name, ranked, budget, cost, margin, save_rate):
         "Policy": name,
         "Customers contacted": len(selected),
         "Expected retained": selected["expected_retained"].sum(),
-        "Campaign cost ($)": total_cost,
-        "Expected gross profit ($)": gross_profit,
-        "Expected net profit ($)": net_profit,
+        "Campaign cost (£)": total_cost,
+        "Expected gross profit (£)": gross_profit,
+        "Expected net profit (£)": net_profit,
         "ROI (%)": roi * 100
     }, selected
 
@@ -85,7 +87,7 @@ budget_percentage = st.sidebar.slider(
 )
 
 offer_cost = st.sidebar.slider(
-    "Retention cost per customer ($)",
+    "Retention cost per customer (£)",
     min_value=1.0,
     max_value=100.0,
     value=15.0,
@@ -177,9 +179,9 @@ st.subheader("Policy comparison")
 st.dataframe(
     comparison.style.format({
         "Expected retained": "{:.2f}",
-        "Campaign cost ($)": "${:,.2f}",
-        "Expected gross profit ($)": "${:,.2f}",
-        "Expected net profit ($)": "${:,.2f}",
+        "Campaign cost (£)": "£{:,.2f}",
+        "Expected gross profit (£)": "£{:,.2f}",
+        "Expected net profit (£)": "£{:,.2f}",
         "ROI (%)": "{:.2f}%"
     }),
     use_container_width=True,
@@ -189,17 +191,17 @@ st.dataframe(
 st.subheader("Expected net profit")
 
 chart_data = comparison.set_index("Policy")[
-    "Expected net profit ($)"
+    "Expected net profit (£)"
 ]
 
 st.bar_chart(chart_data)
 
-best_index = comparison["Expected net profit ($)"].idxmax()
+best_index = comparison["Expected net profit (£)"].idxmax()
 best_policy = comparison.loc[best_index]
 
 st.success(
     f"Recommended policy: {best_policy['Policy']} | "
-    f"Expected net profit: ${best_policy['Expected net profit ($)']:,.2f}"
+    f"Expected net profit: £{best_policy['Expected net profit (£)']:,.2f}"
 )
 
 st.caption(
@@ -250,7 +252,7 @@ if customer_id.strip():
 
             middle.metric(
                 "Expected net value",
-                f"${customer_ev:,.2f}"
+                f"£{customer_ev:,.2f}"
             )
 
             right.metric(
@@ -260,7 +262,7 @@ if customer_id.strip():
 
             st.write(
                 f"**Last-90-day spend:** "
-                f"${customer['last_90_day_spend']:,.2f}"
+                f"£{customer['last_90_day_spend']:,.2f}"
             )
 
             st.write(
@@ -307,9 +309,9 @@ st.dataframe(
         "expected_net_value",
         ascending=False
     ).head(50).style.format({
-        "last_90_day_spend": "${:,.2f}",
+        "last_90_day_spend": "£{:,.2f}",
         "predicted_churn_probability": "{:.2%}",
-        "expected_net_value": "${:,.2f}"
+        "expected_net_value": "£{:,.2f}"
     }),
     use_container_width=True,
     hide_index=True
