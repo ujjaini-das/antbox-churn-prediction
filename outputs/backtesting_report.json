@@ -1,0 +1,38 @@
+{
+    "cutoff_dates": [
+        "2010-12-01",
+        "2011-03-01",
+        "2011-06-01"
+    ],
+    "horizon_days": 90,
+    "lookback_days": 365,
+    "training_rows": 8542,
+    "testing_rows": 4338,
+    "training_churn_rate": 0.6507,
+    "testing_churn_rate": 0.6342,
+    "leakage_checks": {
+        "2010-12-01": {
+            "feature_max_date": "2010-11-30 19:35:00",
+            "cutoff_date": "2010-12-01",
+            "feature_dates_before_cutoff": true,
+            "label_dates_in_future_window": true,
+            "horizon_end": "2011-03-01"
+        },
+        "2011-03-01": {
+            "feature_max_date": "2011-02-28 17:04:00",
+            "cutoff_date": "2011-03-01",
+            "feature_dates_before_cutoff": true,
+            "label_dates_in_future_window": true,
+            "horizon_end": "2011-05-30"
+        },
+        "2011-06-01": {
+            "feature_max_date": "2011-05-31 15:53:00",
+            "cutoff_date": "2011-06-01",
+            "feature_dates_before_cutoff": true,
+            "label_dates_in_future_window": true,
+            "horizon_end": "2011-08-30"
+        }
+    },
+    "all_feature_dates_before_cutoff": true,
+    "all_label_windows_valid": true
+}

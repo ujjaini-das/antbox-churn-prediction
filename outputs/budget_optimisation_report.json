@@ -1,0 +1,56 @@
+{
+    "test_window": {
+        "cutoff_date": "2011-06-01",
+        "spend_start": "2011-03-03",
+        "spend_end_exclusive": "2011-06-01",
+        "test_customers": 4338
+    },
+    "assumptions": {
+        "retention_cost": 15.0,
+        "gross_margin": 0.3,
+        "save_rate": 0.25,
+        "budget_percentage": 0.1,
+        "maximum_customers_contacted": 434
+    },
+    "policies": [
+        {
+            "policy": "A. Heuristic",
+            "customers_contacted": 434,
+            "expected_retained_customers": 96.87845173939127,
+            "expected_saved_revenue": 0.0,
+            "expected_gross_profit": 0.0,
+            "campaign_cost": 6510.0,
+            "expected_net_profit": -6510.0,
+            "roi": -1.0,
+            "roi_percentage": -100.0
+        },
+        {
+            "policy": "B. Churn-only",
+            "customers_contacted": 434,
+            "expected_retained_customers": 99.38900284946256,
+            "expected_saved_revenue": 16.6771786473395,
+            "expected_gross_profit": 5.00315359420185,
+            "campaign_cost": 6510.0,
+            "expected_net_profit": -6504.996846405798,
+            "roi": -0.9992314664217816,
+            "roi_percentage": -99.92314664217817
+        },
+        {
+            "policy": "C. Expected value",
+            "customers_contacted": 434,
+            "expected_retained_customers": 58.06841612965311,
+            "expected_saved_revenue": 67848.90927785751,
+            "expected_gross_profit": 20354.67278335726,
+            "campaign_cost": 6510.0,
+            "expected_net_profit": 13844.672783357259,
+            "roi": 2.126677846905877,
+            "roi_percentage": 212.6677846905877
+        }
+    ],
+    "recommended_policy": "C. Expected value",
+    "business_recommendation": [
+        "The C. Expected value policy is recommended because it produces the highest expected net profit of $13,844.67 on the out-of-time test window.",
+        "It generates an expected ROI of 212.67% after accounting for the $15.00 retention cost per contacted customer.",
+        "The biggest risk is that the 25% save rate is an assumed value and actual campaign effectiveness may differ; the expected profit is not a causal estimate."
+    ]
+}

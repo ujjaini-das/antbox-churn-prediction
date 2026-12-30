@@ -1,0 +1,16 @@
+{
+    "rows_in": 1067371,
+    "cancellation_rows_removed": 22951,
+    "invalid_rows_removed": 2750,
+    "missing_customer_id_rows_removed": 236121,
+    "rows_removed_total": 261822,
+    "rows_retained": 805549,
+    "row_reconciliation_check": true,
+    "positive_sales_revenue_before_cleaning": 20972594.57,
+    "cleaned_revenue": 17743429.18,
+    "revenue_difference": 3229165.39,
+    "unique_customers": 5878,
+    "unique_countries": 41,
+    "date_start": "2009-12-01 07:45:00",
+    "date_end": "2011-12-09 12:50:00"
+}
